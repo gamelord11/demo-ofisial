@@ -1,0 +1,47 @@
+A CASA SOMBRIA (demo oficial 1.5) - VERSAO EM PASTAS
+=====================================================
+
+COMO ABRIR
+- Celular/site: envie a pasta inteira para uma hospedagem (itch.io, Netlify, GitHub Pages...) e abra index.html.
+- Computador: de dois cliques em  ferramentas/abrir_no_computador.bat  (Windows, precisa de Python)
+              ou rode  ferramentas/abrir_no_computador.sh  (Mac/Linux). Abre em http://localhost:8000
+- NAO abra index.html com duplo clique direto (file://): o navegador bloqueia audio e texturas 3D.
+
+PASTAS
+index.html        Pagina principal: so abre o 2D ou o 3D e troca entre eles.
+2d/index.html     Jogo 2D (codigo/textos/mapa do 2D). Mexa so aqui para mudar o 2D.
+3d/index.html     Jogo 3D (codigo/textos/mundo do 3D). Mexa so aqui para mudar o 3D.
+audio/            Todos os sons e musicas (.mp3). Usados pelo 2D e pelo 3D.
+img/comum/        Imagens usadas nos dois modos (menu, retratos, quadros, personagens).
+img/2d/  img/3d/  Imagens de um modo so (hoje so existe em img/3d: sprites f,c,d,e,lb,ld,le,mb,md,me).
+lib/              three.js e GLTFLoader (motor 3D, agora local - funciona sem internet).
+ferramentas/      Atalhos para testar no computador.
+
+COMO TROCAR UM ITEM
+- Trocar um som: coloque seu .mp3 na pasta audio/ com EXATAMENTE o mesmo nome (ex.: bgm.mp3) e substitua.
+- Trocar uma imagem: mesma coisa, mesmo nome e mesma extensao (.jpg/.png/.webp) em img/...
+  Mantenha as mesmas proporcoes (largura x altura) para nao esticar.
+- Depois de trocar, aperte Ctrl+F5 no navegador (limpa o cache).
+
+COMO ADICIONAR
+- Imagem nova: ponha em img/comum/ (ex.: img/comum/quadro9.jpg) e, dentro de 2d/index.html (e/ou 3d/index.html),
+  use o caminho "../img/comum/quadro9.jpg" onde a imagem deve aparecer (procure um caminho parecido, ex.: "../img/comum/mia.jpg").
+- Som novo: ponha em audio/ (ex.: audio/grito.mp3) e acrescente "grito" na lista CSA_LISTA
+  (procure por CSA_LISTA dentro de 2d/index.html e 3d/index.html). Usar o som no jogo exige codigo (ex.: sons de VMAP).
+
+COMO REMOVER
+- Apagar o arquivo faz o item sumir/ficar sem imagem ou sem som. Antes, procure o nome do arquivo em 2d/index.html
+  e 3d/index.html (Ctrl+F) e tire a referencia tambem. Se nao tiver certeza, faca copia antes.
+
+REGRAS DO PROJETO (nao mudar sem querer)
+- Nomes chineses mantidos: Mia 美雅, Leon 利昂, Sem Rosto 窃面, Sombra Negra 黑影, Menina Misteriosa 小月, Guardião 夜鬼.
+- Nao altere a aparencia dos personagens sem autorizacao; mantenha cada versao separada.
+
+AUDIOS (nome do arquivo -> uso)
+  bgm=musica de fundo, mus=musica do lobby, sus=tensao, rug=ranger, rain/step/wh/scr/voz=efeitos,
+  n0..n5, mia1, mia2, miaq, valm, vsab, radio, r1, r2... = vozes/falas do roteiro.
+
+CORRECOES FEITAS NESTA VERSAO
+1) Erro "mode is not defined" (repetia a cada 0,3 s): botao FALAR COM MIA nao atualizava.
+2) 3D: menu de Graficos e skin da Mia davam erro (IM/R3 nao definidos).
+3) 3D: three.js vinha de internet (CDN); agora esta em lib/ e funciona offline.

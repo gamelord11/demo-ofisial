@@ -1,0 +1,8 @@
+{
+  "appId": "com.acassombria.game",
+  "appName": "A Casa Sombria",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

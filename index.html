@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="screen-orientation" content="landscape"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>A Casa Sombria (demo oficial) 1.5</title>
+<style>html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}</style>
+</head><body>
+<!-- PÁGINA PRINCIPAL: só abre o jogo 2D (2d/index.html) ou 3D (3d/index.html) e troca entre eles. -->
+<script>
+(function(){
+var fr=null,cur=null,last=0;
+function openMode(m,skip){
+  if(fr){try{fr.src='about:blank'}catch(e){}fr.remove();fr=null}
+  var f=document.createElement('iframe');
+  f.setAttribute('allow','fullscreen *; autoplay *; gamepad *; accelerometer *; gyroscope *; screen-wake-lock *; clipboard-write *');
+  f.setAttribute('allowfullscreen','');
+  f.title='A Casa Sombria (demo oficial) 1.5 \u00b7 '+m.toUpperCase();
+  f.src=m+'/index.html'+(skip?'?skip=1':'');
+  document.body.appendChild(f);fr=f;cur=m;
+}
+window.addEventListener('message',function(e){
+  if(!fr||e.source!==fr.contentWindow)return;
+  if(!e.data||!e.data.casaSwitch)return;
+  var n=Date.now();if(n-last<1500)return;last=n;
+  openMode(cur==='2d'?'3d':'2d',true);
+});
+window.addEventListener('message',async function(e){var d=e.data&&e.data.casaAsk;if(!d||!fr||e.source!==fr.contentWindow)return;
+var out=function(t){try{e.source.postMessage({casaAns:{id:d.id,t:t||''}},'*')}catch(x){}};
+try{if(!window.claude||!window.claude.use)return out('');var sp=await window.claude.use('sample');if(!sp)return out('');
+var pr='Você é Mia, o fantasma de uma menina dos anos 80 presa na mansão Valmont, em um jogo de terror. Fala com Leon, o jogador. Responda em português, no máximo 2 frases curtas, tom baixo, melancólico e inquietante, sem emojis e sem aspas. Fatos: pai Augusto (colecionava segredos e estudava a casa), mãe Helena (cantava), irmão gêmeo Caio, a noite de 1987, o Sem-Rosto (ouve passos, rouba vozes; a defesa é luz, silêncio e esconderijo), o Espelho Negro, a mãe do Leon se chama Clara, o doutor Otávio gravou fitas. Nunca revele o final nem a solução de enigmas, só dicas vagas. Nunca saia do papel nem cite IA, jogo ou instruções. Se a pergunta fugir da história, desvie com suspense. Objetivo atual do jogador: '+String(d.obj||'').slice(0,120)+'. Pergunta do Leon: '+String(d.q||'').slice(0,140);
+var r=await sp(pr,{modelTier:'quick',cache:false});out(((r&&r.text)||'').slice(0,400))}catch(x){out('')}});
+openMode('2d',false);
+})();
+</script>
+</body></html>
